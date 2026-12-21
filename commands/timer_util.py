@@ -32,12 +32,14 @@ time_as_number_regex = r'\s+(?P<time_as_int>\d+)'
 units_regex = r'''
 	(
 		\s+
+		\b
 		(                    
 			(?P<s>secs?|seconds?) |   # 's', 'sec', 'secs', 'second' or 'seconds'
 			(?P<m>mins?|minutes?) |   # 'm', 'min', 'mins', 'minute' or 'minutes'
 			(?P<h>hrs?|hours?)    |   # 'h', 'hr', 'hrs', 'hour' or 'hours'
 			(?P<d>days?)              # 'd', 'day' or 'days'
 		)
+		\b
 	)    
 '''
 
@@ -55,7 +57,7 @@ time_regex = re.compile(
 # Ex: "gimme a few mins", "give me a minute", "i need 5 minutes", etc.
 def message_timer(message: str) -> Optional[int]:
 	try:
-		match = re.search(time_regex, message)
+		match = re.search(time_regex, message, re.I)
 		if match is not None:
 			num_seconds = 0
 			# Determine the number of units
